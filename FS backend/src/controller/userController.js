@@ -4,14 +4,18 @@ import jwt from "jsonwebtoken"
 import asyncHandler from "../utils/asynchandler.js"
 import {generateAccessToken,generateRefreshToken} from "../utils/generateToken.js"
 
-const genearateAccessRefreshToken=async(userId)=>{
+const generateAccessRefreshToken=async(userId)=>{
     try {
         const user= await User.findById(userId)
+
+        if(!user){
+            throw new Error("User not found")
+        }
 
         const accessToken=generateAccessToken(userId)
         const refreshToken=generateRefreshToken(userId)
         
-        await user.save({validataBeforeSave:false})
+        await user.save({validateBeforeSave:false})
 
         return {accessToken,refreshToken}
     } catch (error) {
@@ -67,11 +71,23 @@ export const registerUser=asyncHandler(async(req,res)=>{
         name,email,password:hashedPassword
     })
 
-    res.status(201).json({
+    const {accessToken,refreshToken}=await generateAccessRefreshToken(user._id)
+
+    const options={
+        httpOnly:true,
+        secure:process.env.NODE_ENV === "production",
+        sameSite:"None"
+    }
+
+    res
+    .cookie("accessToken",accessToken,options)
+    .cookie("refreshToken",refreshToken,options)
+    .status(201)
+    .json({
         _id:user._id,
         name:user.name,
         email:user.email,
-        token:genearateAccessRefreshToken(user._id),
+        accessToken,
         message:"User Created Successfully"})
 })
 

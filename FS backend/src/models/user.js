@@ -6,7 +6,10 @@ const UserSchema=new mongoose.Schema({
         type:String,
         unique:true
     },
-    password:String
+    password:String,
+    refreshToken:{
+        type:String
+    }
 },{
     timestamps:true
 })
