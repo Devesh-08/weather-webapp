@@ -101,7 +101,7 @@ export const loginUser=asyncHandler(async(req,res)=>{
 
     if(user && await bcrypt.compare(password,user.password)){
 
-        const {accessToken,refreshToken}=await genearateAccessRefreshToken(user._id)
+        const {accessToken,refreshToken}=await generateAccessRefreshToken(user._id)
         const loggedInUser=await User.findById(user._id).select("-password -refreshToken")
 
         const options={

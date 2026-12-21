@@ -33,6 +33,10 @@ app.use("/api/history",history)
 app.use("/api/favCity",favCity)
 app.use("/api/users",user)
 
+console.log("Registered user routes:", user.stack?.map(route => ({
+    path: route.route?.path,
+    methods: route.route?.methods
+})));
 app.use(notFound)
 app.use(errorHandler)
 
