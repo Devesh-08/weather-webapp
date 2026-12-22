@@ -5,7 +5,7 @@ import { optionalAuth } from "../middlewares/optionalAuth.js"
 
 const router=express.Router()
 
-router.get("/forecast/:city",protect,getForecast)
+router.get("/forecast/:city",getForecast)
 
 router.get("/currlocation",getWeatherByLocation)
 

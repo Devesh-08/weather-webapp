@@ -25,8 +25,9 @@ API.interceptors.response.use(
     if (
       error.response?.status === 401 &&
       !originalRequest._retry &&
-      !originalRequest.url.includes("/users/refresh-token")
-    ) {
+      !originalRequest.url.includes("/users/refresh-token") && 
+      localStorage.getItem("accessToken")
+    ){
       originalRequest._retry = true;
 
       try {
@@ -43,6 +44,7 @@ API.interceptors.response.use(
 } catch (refreshError) {
 
     localStorage.removeItem("accessToken");
+    localStorage.removeItem("user");
     localStorage.removeItem("user");
 
     window.location.href = "/login";
